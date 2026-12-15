@@ -7,6 +7,8 @@ import 'package:vehicle_management/data/database/app_database.dart';
 import 'package:vehicle_management/data/logging/app_logger_factory.dart';
 import 'package:vehicle_management/data/repositories/sqlite_brand_repository.dart';
 import 'package:vehicle_management/data/repositories/sqlite_vehicle_repository.dart';
+import 'package:vehicle_management/ui/screens/home_screen.dart';
+import 'package:vehicle_management/ui/state/brands_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +43,9 @@ Future<void> main() async {
           Provider<AppLogger>.value(value: logger),
           Provider<BrandService>.value(value: brandService),
           Provider<VehicleService>.value(value: vehicleService),
+          ChangeNotifierProvider<BrandsController>(
+            create: (_) => BrandsController(brandService, logger)..load(),
+          )
         ],
         child: const App(),
       ),
@@ -59,7 +64,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       title: 'Gerenciamento de Veículos',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: const Scaffold(body: Center(child: Text('Em construção'))),
+      home: const HomeScreen(),
     );
   }
 }
@@ -69,7 +74,7 @@ class StartupErrorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       home: Scaffold(
         body: Center(
           child: Padding(
