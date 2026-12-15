@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vehicle_management/ui/screens/brands_screen.dart';
+import 'package:vehicle_management/ui/screens/vehicles_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,7 +14,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<Widget> _pages = [
     BrandsScreen(),
-    Center(child: Text('Veículos')),
+    VehiclesScreen(),
   ];
 
   @override

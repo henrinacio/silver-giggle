@@ -9,6 +9,7 @@ import 'package:vehicle_management/data/repositories/sqlite_brand_repository.dar
 import 'package:vehicle_management/data/repositories/sqlite_vehicle_repository.dart';
 import 'package:vehicle_management/ui/screens/home_screen.dart';
 import 'package:vehicle_management/ui/state/brands_controller.dart';
+import 'package:vehicle_management/ui/state/vehicles_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,7 +46,10 @@ Future<void> main() async {
           Provider<VehicleService>.value(value: vehicleService),
           ChangeNotifierProvider<BrandsController>(
             create: (_) => BrandsController(brandService, logger)..load(),
-          )
+          ),
+          ChangeNotifierProvider<VehiclesController>(
+            create: (_) => VehiclesController(vehicleService, logger)..load(),
+          ),
         ],
         child: const App(),
       ),
