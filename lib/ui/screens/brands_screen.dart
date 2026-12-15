@@ -17,6 +17,7 @@ class BrandsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Marcas')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'brands_fab',
         onPressed: () => _openForm(context),
         icon: const Icon(Icons.add),
         label: const Text('Adicionar marca'),
@@ -115,15 +116,10 @@ class BrandsScreen extends StatelessWidget {
     try {
       await controller.delete(brand.id!);
     } on BusinessException catch (error) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(ErrorMessages.fromException(error))),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(ErrorMessages.fromException(error))));
     } catch (error, stackTrace) {
-      logger.error('Failed to delete brand ${brand.id}',
-          error: error, stackTrace: stackTrace);
-      messenger.showSnackBar(
-        const SnackBar(content: Text(ErrorMessages.unexpected)),
-      );
+      logger.error('Failed to delete brand ${brand.id}', error: error, stackTrace: stackTrace);
+      messenger.showSnackBar(const SnackBar(content: Text(ErrorMessages.unexpected)));
     }
   }
 }

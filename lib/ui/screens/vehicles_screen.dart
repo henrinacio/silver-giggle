@@ -18,6 +18,7 @@ class VehiclesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Veículos')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'vehicles_fab',
         onPressed: () => _openForm(context),
         icon: const Icon(Icons.add),
         label: const Text('Adicionar veículo'),
