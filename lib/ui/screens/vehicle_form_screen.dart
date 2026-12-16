@@ -13,6 +13,7 @@ import 'package:vehicle_management/core/services/brand_service.dart';
 import 'package:vehicle_management/ui/helpers/error_messages.dart';
 import 'package:vehicle_management/ui/helpers/vehicle_type_names.dart';
 import 'package:vehicle_management/ui/state/vehicles_controller.dart';
+import 'package:vehicle_management/ui/widgets/content_width.dart';
 
 class VehicleFormScreen extends StatefulWidget {
   const VehicleFormScreen({super.key, this.vehicle});
@@ -203,7 +204,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
                     ),
                   ),
                 )
-              : _buildForm(),
+              : ContentWidth(child: _buildForm()),
     );
   }
 
@@ -222,7 +223,6 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
           initialValue: _brandId,
           decoration: const InputDecoration(
             labelText: 'Marca',
-            border: OutlineInputBorder(),
           ),
           items: [
             for (final Brand brand in _brands)
@@ -265,7 +265,6 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
           textCapitalization: TextCapitalization.characters,
           decoration: const InputDecoration(
             labelText: 'Placa',
-            border: OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 8),
@@ -274,7 +273,6 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
           maxLength: 100,
           decoration: const InputDecoration(
             labelText: 'Modelo',
-            border: OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 8),
@@ -285,7 +283,6 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
           maxLength: 4,
           decoration: const InputDecoration(
             labelText: 'Ano',
-            border: OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 8),

@@ -6,6 +6,9 @@ import 'package:vehicle_management/core/logging/app_logger.dart';
 import 'package:vehicle_management/ui/helpers/error_messages.dart';
 import 'package:vehicle_management/ui/screens/brand_form_screen.dart';
 import 'package:vehicle_management/ui/state/brands_controller.dart';
+import 'package:vehicle_management/ui/widgets/content_width.dart';
+import 'package:vehicle_management/ui/widgets/empty_state.dart';
+import 'package:vehicle_management/ui/widgets/theme_toggle_button.dart';
 
 class BrandsScreen extends StatelessWidget {
   const BrandsScreen({super.key});
@@ -15,14 +18,22 @@ class BrandsScreen extends StatelessWidget {
     final BrandsController controller = context.watch<BrandsController>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Marcas')),
+      appBar: AppBar(
+        title: const Text('Marcas'),
+        actions: const [ThemeToggleButton()],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'brands_fab',
         onPressed: () => _openForm(context),
         icon: const Icon(Icons.add),
         label: const Text('Adicionar marca'),
       ),
-      body: _buildBody(context, controller),
+      body: ContentWidth(
+        child: RefreshIndicator(
+          onRefresh: controller.load,
+          child: _buildBody(context, controller)
+        ),
+      ),
     );
   }
 
@@ -32,48 +43,52 @@ class BrandsScreen extends StatelessWidget {
     }
 
     if (controller.hasLoadError) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(ErrorMessages.unexpected, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: controller.load,
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
+      return EmptyState(
+        icon: Icons.error_outline,
+        title: 'Não foi possível carregar as marcas',
+        message: ErrorMessages.unexpected,
+        actionLabel: 'Tentar novamente',
+        onAction: controller.load,
       );
     }
 
     if (controller.brands.isEmpty) {
-      return const Center(child: Text('Nenhuma marca cadastrada.'));
+      return EmptyState(
+        icon: Icons.label_outline,
+        title: 'Nenhuma marca cadastrada',
+        message: 'Cadastre uma marca para começar a registrar veículos.',
+        actionLabel: 'Cadastrar primeira marca',
+        onAction: () => _openForm(context),
+      );
     }
 
-    return ListView.separated(
-      padding: const EdgeInsets.only(bottom: 88),
+    return ListView.builder(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
       itemCount: controller.brands.length,
-      separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final Brand brand = controller.brands[index];
+        final String initial = brand.name.isEmpty ? '?' : brand.name[0].toUpperCase();
 
-        return ListTile(
-          title: Text(brand.name),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                tooltip: 'Editar',
-                icon: const Icon(Icons.edit_outlined),
-                onPressed: () => _openForm(context, brand: brand),
-              ),
-              IconButton(
-                tooltip: 'Excluir',
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => _confirmDelete(context, brand),
-              ),
-            ],
+        return Card(
+          child: ListTile(
+            leading: CircleAvatar(child: Text(initial)),
+            title: Text(brand.name),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Editar',
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () => _openForm(context, brand: brand),
+                ),
+                IconButton(
+                  tooltip: 'Excluir',
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () => _confirmDelete(context, brand),
+                ),
+              ],
+            ),
           ),
         );
       },

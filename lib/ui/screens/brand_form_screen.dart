@@ -5,6 +5,7 @@ import 'package:vehicle_management/core/exceptions/business_exception.dart';
 import 'package:vehicle_management/core/logging/app_logger.dart';
 import 'package:vehicle_management/ui/helpers/error_messages.dart';
 import 'package:vehicle_management/ui/state/brands_controller.dart';
+import 'package:vehicle_management/ui/widgets/content_width.dart';
 
 class BrandFormScreen extends StatefulWidget {
   const BrandFormScreen({super.key, this.brand});
@@ -74,40 +75,42 @@ class _BrandFormScreenState extends State<BrandFormScreen> {
       appBar: AppBar(
         title: Text(_isEditing ? 'Editar marca' : 'Nova marca'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (_isEditing)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Text('Você está editando a marca ${widget.brand!.name}'),
+      body: ContentWidth(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_isEditing)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text('Você está editando a marca ${widget.brand!.name}'),
+                ),
+              TextField(
+                controller: _nameController,
+                maxLength: 100,
+                autofocus: true,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _isSaving ? null : _save(),
+                decoration: InputDecoration(
+                  labelText: 'Nome',
+                  border: const OutlineInputBorder(),
+                  errorText: _errorMessage,
+                ),
               ),
-            TextField(
-              controller: _nameController,
-              maxLength: 100,
-              autofocus: true,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _isSaving ? null : _save(),
-              decoration: InputDecoration(
-                labelText: 'Nome',
-                border: const OutlineInputBorder(),
-                errorText: _errorMessage,
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _isSaving ? null : _save,
+                child: _isSaving
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Salvar'),
               ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _isSaving ? null : _save,
-              child: _isSaving
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('Salvar'),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

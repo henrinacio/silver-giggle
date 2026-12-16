@@ -9,7 +9,9 @@ import 'package:vehicle_management/data/repositories/sqlite_brand_repository.dar
 import 'package:vehicle_management/data/repositories/sqlite_vehicle_repository.dart';
 import 'package:vehicle_management/ui/screens/home_screen.dart';
 import 'package:vehicle_management/ui/state/brands_controller.dart';
+import 'package:vehicle_management/ui/state/theme_controller.dart';
 import 'package:vehicle_management/ui/state/vehicles_controller.dart';
+import 'package:vehicle_management/ui/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,6 +52,9 @@ Future<void> main() async {
           ChangeNotifierProvider<VehiclesController>(
             create: (_) => VehiclesController(vehicleService, logger)..load(),
           ),
+          ChangeNotifierProvider<ThemeController>(
+            create: (_) => ThemeController()
+          ),
         ],
         child: const App(),
       ),
@@ -67,7 +72,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Gerenciamento de Veículos',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: context.watch<ThemeController>().mode,
       home: const HomeScreen(),
     );
   }
