@@ -150,6 +150,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
     final VehiclesController controller = context.read<VehiclesController>();
     final AppLogger logger = context.read<AppLogger>();
     final NavigatorState navigator = Navigator.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
 
     setState(() {
       _isSaving = true;
@@ -166,6 +167,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
       }
 
       navigator.pop();
+      messenger.showSnackBar(SnackBar(content: Text(_isEditing ? 'Veículo atualizado.' : 'Veículo criado.')));
     } on BusinessException catch (error) {
       if (mounted) {
         setState(() => _errorMessage = ErrorMessages.fromException(error));

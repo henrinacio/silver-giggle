@@ -115,6 +115,8 @@ class BrandsScreen extends StatelessWidget {
 
     try {
       await controller.delete(brand.id!);
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(SnackBar(content: Text('Veículo excluído.')));
     } on BusinessException catch (error) {
       messenger.showSnackBar(SnackBar(content: Text(ErrorMessages.fromException(error))));
     } catch (error, stackTrace) {

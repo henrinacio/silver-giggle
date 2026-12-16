@@ -82,8 +82,8 @@ class VehiclesScreen extends StatelessWidget {
         return ListTile(
           title: Text('${vehicle.brand?.name ?? '-'} ${vehicle.model}'),
           subtitle: Text(
-            '${VehicleTypeNames.displayName(vehicle.type)} • '
-            '${vehicle.licensePlate} • ${vehicle.year}',
+            '${VehicleTypeNames.displayName(vehicle.type)} - '
+            '${vehicle.licensePlate} - ${vehicle.year}',
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
@@ -142,6 +142,8 @@ class VehiclesScreen extends StatelessWidget {
 
     try {
       await controller.delete(vehicle.id!);
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(SnackBar(content: Text('Veículo excluído.')));
     } on BusinessException catch (error) {
       messenger.showSnackBar(SnackBar(content: Text(ErrorMessages.fromException(error))));
     } catch (error, stackTrace) {

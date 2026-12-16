@@ -38,6 +38,7 @@ class _BrandFormScreenState extends State<BrandFormScreen> {
     final BrandsController controller = context.read<BrandsController>();
     final AppLogger logger = context.read<AppLogger>();
     final NavigatorState navigator = Navigator.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
 
     setState(() {
       _isSaving = true;
@@ -54,6 +55,7 @@ class _BrandFormScreenState extends State<BrandFormScreen> {
       }
 
       navigator.pop();
+      messenger.showSnackBar(SnackBar(content: Text(_isEditing ? 'Marca atualizada.' : 'Marca criada.')));
     } on BusinessException catch (error) {
       setState(() => _errorMessage = ErrorMessages.fromException(error));
     } catch (error, stackTrace) {
